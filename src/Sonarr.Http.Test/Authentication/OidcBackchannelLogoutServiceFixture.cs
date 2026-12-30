@@ -128,6 +128,8 @@ namespace Sonarr.Http.Test.Authentication
             claims.Remove("sub");
 
             (await Subject.LogoutAsync(GivenLogoutToken(claims))).Should().BeFalse();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
@@ -138,6 +140,8 @@ namespace Sonarr.Http.Test.Authentication
 
             (await Subject.LogoutAsync(GivenLogoutToken(claims))).Should().BeFalse();
             VerifyNoLogout();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
@@ -147,6 +151,8 @@ namespace Sonarr.Http.Test.Authentication
             claims.Remove("events");
 
             (await Subject.LogoutAsync(GivenLogoutToken(claims))).Should().BeFalse();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
@@ -157,18 +163,24 @@ namespace Sonarr.Http.Test.Authentication
 
             (await Subject.LogoutAsync(GivenLogoutToken(claims))).Should().BeFalse();
             VerifyNoLogout();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
         public async Task should_reject_token_with_wrong_issuer()
         {
             (await Subject.LogoutAsync(GivenLogoutToken(GivenClaims(), issuer: "https://other.example.com"))).Should().BeFalse();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
         public async Task should_reject_token_with_wrong_audience()
         {
             (await Subject.LogoutAsync(GivenLogoutToken(GivenClaims(), audience: "other"))).Should().BeFalse();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
@@ -178,12 +190,16 @@ namespace Sonarr.Http.Test.Authentication
 
             (await Subject.LogoutAsync(GivenLogoutToken(GivenClaims(), key: otherKey))).Should().BeFalse();
             VerifyNoLogout();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
         public async Task should_reject_malformed_token()
         {
             (await Subject.LogoutAsync("not-a-token")).Should().BeFalse();
+
+            ExceptionVerification.ExpectedWarns(1);
         }
 
         [Test]
